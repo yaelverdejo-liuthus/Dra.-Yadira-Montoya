@@ -38,8 +38,8 @@
   --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
   --text-3xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
-  --text-4xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.5rem);
-  --text-5xl: clamp(2.5rem, 1.5rem + 5vw, 4.5rem); /* Hero Title */
+  --text-4xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-5xl: clamp(2rem, 1.2rem + 5vw, 4.5rem); /* Hero Title */
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -146,7 +146,7 @@ button {
 @media (min-width: 1024px) { .container { padding: 0 var(--space-8); } }
 
 .section {
-  padding: var(--space-16) 0;
+  padding: var(--space-12) 0;
 }
 
 @media (min-width: 768px) { .section { padding: var(--space-24) 0; } }
@@ -380,14 +380,14 @@ button {
   z-index: 40;
   background-color: transparent;
   transition: all var(--transition-slow);
-  padding: var(--space-4) 0;
+  padding: var(--space-3) 0;
 }
 
 .header.scrolled {
   background-color: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  padding: var(--space-3) 0;
+  padding: var(--space-2) 0;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1027,13 +1027,22 @@ button {
 
 .process-number {
   font-family: var(--font-heading);
-  font-size: 4rem;
+  font-size: 3rem;
   font-weight: 800;
   line-height: 1;
   color: var(--color-bg-blue-light);
   position: absolute;
-  top: -2rem;
+  top: -1.5rem;
   z-index: -1;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .process-number {
+    font-size: 4rem;
+    top: -2rem;
+    opacity: 1;
+  }
 }
 
 .process-icon {
@@ -1081,7 +1090,13 @@ button {
   max-width: 900px;
   margin: 0 auto;
   overflow: hidden;
-  padding: 0 var(--space-8);
+  padding: 0 var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .carousel-container {
+    padding: 0 var(--space-8);
+  }
 }
 
 .carousel-track {
@@ -1566,10 +1581,10 @@ button {
 /* Floating WhatsApp */
 .whatsapp-floating {
   position: fixed;
-  bottom: var(--space-6);
-  right: var(--space-6);
-  width: 60px;
-  height: 60px;
+  bottom: var(--space-4);
+  right: var(--space-4);
+  width: 50px;
+  height: 50px;
   background-color: var(--color-whatsapp);
   color: white;
   border-radius: var(--radius-full);
@@ -1580,6 +1595,15 @@ button {
   z-index: 50;
   transition: transform var(--transition-normal);
   animation: pulse 4s infinite;
+}
+
+@media (min-width: 768px) {
+  .whatsapp-floating {
+    bottom: var(--space-6);
+    right: var(--space-6);
+    width: 60px;
+    height: 60px;
+  }
 }
 
 .whatsapp-floating:hover {
